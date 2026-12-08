@@ -12,6 +12,7 @@ The user wants this machine configured exactly like their other MacBook. Do the 
    - `zsh -i -c 'which claude node tmux'` all resolve (claude under `~/.nvm/versions/node/`).
    - `ls -la ~/.zshrc ~/.config/ghostty ~/.config/tmux/tmux.conf` show symlinks into this repo.
    - `ls ~/.config/tmux/plugins` lists `tpm`, `tmux-pain-control`, `tmux-claude-hatch`.
+   - `nvim --version | head -1` is 0.12 or newer, and `ls ~/.local/share/nvim/site/pack/core/opt` lists plugins after install.
    - `ls ~/Library/Fonts | grep -i PlemolJP` is non-empty.
 
 5. **Tell the user** to quit Ghostty with Cmd+Q, run `tmux kill-server` if a tmux server is running, then reopen Ghostty, and to run `claude` once to log in.

@@ -27,6 +27,7 @@ link zsh/.zshenv   "$HOME/.zshenv"
 link zsh/.zprofile "$HOME/.zprofile"
 link zsh/.zshrc    "$HOME/.zshrc"
 link ghostty       "$HOME/.config/ghostty"
+link nvim          "$HOME/.config/nvim"
 for f in "$REPO"/tmux/*.conf; do link "tmux/$(basename "$f")" "$HOME/.config/tmux/$(basename "$f")"; done
 
 # 3. nvm + Node + Claude Code
@@ -43,6 +44,9 @@ set -u
 TPM="$HOME/.config/tmux/plugins/tpm"
 [ -d "$TPM" ] || git clone https://github.com/tmux-plugins/tpm "$TPM"
 "$TPM/bin/install_plugins"
+
+# 5. Neovim plugins (vim.pack, pinned by nvim/nvim-pack-lock.json) and Mason tools
+nvim --headless "+lua vim.defer_fn(function() vim.cmd('qa!') end, 120000)" || true
 
 echo
 echo "Done. Quit Ghostty fully (Cmd+Q), run 'tmux kill-server' if tmux is running, then reopen Ghostty."
