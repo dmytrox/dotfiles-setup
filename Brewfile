@@ -1,0 +1,6 @@
+cask "ghostty"
+cask "font-plemol-jp-nf"
+brew "tmux"
+brew "fzf"
+brew "jq"
+brew "git"
