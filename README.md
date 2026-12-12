@@ -8,7 +8,9 @@ My macOS terminal setup: Ghostty + tmux (with TPM plugins) + zsh + nvm/Node + Cl
 | `ghostty/` | `~/.config/ghostty` (whole folder symlinked) |
 | `nvim/` | `~/.config/nvim` (whole folder symlinked; Neovim 0.12+, plugins via `vim.pack`) |
 | `tmux/*.conf` | `~/.config/tmux/` (each file symlinked; `plugins/` is managed by TPM) |
-| `Brewfile` | Ghostty, PlemolJP Nerd Font, tmux, fzf, jq, git, Neovim, ripgrep, fd, lazygit, tree-sitter-cli |
+| `lazygit/config.yml` | `~/Library/Application Support/lazygit/config.yml` (Neovim's Snacks lazygit adds its own theme/editor settings on top) |
+| `git/ignore` | `~/.config/git/ignore` (global gitignore) |
+| `Brewfile` | Ghostty, PlemolJP Nerd Font, tmux, fzf, jq, git, Neovim, ripgrep, fd, lazygit, tree-sitter-cli, php + composer (for phpactor) |
 
 ## Install on a new Mac
 

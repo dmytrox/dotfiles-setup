@@ -28,6 +28,8 @@ link zsh/.zprofile "$HOME/.zprofile"
 link zsh/.zshrc    "$HOME/.zshrc"
 link ghostty       "$HOME/.config/ghostty"
 link nvim          "$HOME/.config/nvim"
+link lazygit/config.yml "$HOME/Library/Application Support/lazygit/config.yml"
+link git/ignore    "$HOME/.config/git/ignore"
 for f in "$REPO"/tmux/*.conf; do link "tmux/$(basename "$f")" "$HOME/.config/tmux/$(basename "$f")"; done
 
 # 3. nvm + Node + Claude Code

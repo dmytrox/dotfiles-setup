@@ -1,0 +1,6 @@
+gui:
+  theme:
+    # Highlight of the selected line / selected range (files list, staging view)
+    selectedLineBgColor:
+      - '#303030'
+      - bold

@@ -29,7 +29,16 @@ vim.pack.add({
 	{ src = gh("WhoIsSethDaniel/mason-tool-installer.nvim") },
 	-- Util
 	{ src = gh("stevearc/oil.nvim") },
-	{ src = gh("zbirenbaum/copilot.lua") },
+	{ src = gh("coder/claudecode.nvim") },
+	-- Testing & debugging
+	{ src = gh("nvim-neotest/nvim-nio") },
+	{ src = gh("nvim-lua/plenary.nvim") },
+	{ src = gh("nvim-neotest/neotest") },
+	{ src = gh("marilari88/neotest-vitest") },
+	{ src = gh("nvim-neotest/neotest-jest") },
+	{ src = gh("mfussenegger/nvim-dap") },
+	-- PHP
+	{ src = gh("gbprod/phpactor.nvim") },
 })
 
 if #vim.api.nvim_get_runtime_file("lua/craftzdog/plugins/local.lua", false) > 0 then
@@ -41,4 +50,5 @@ require("craftzdog.plugins.treesitter")
 require("craftzdog.plugins.editor")
 require("craftzdog.plugins.lsp")
 require("craftzdog.plugins.util")
+require("craftzdog.plugins.debug")
 require("craftzdog.plugins.keymaps")

@@ -270,3 +270,72 @@ map({
 	{ "<leader>dh", "<cmd>CodeDiff history %<cr>", desc = "File history (current file)" },
 	{ "<leader>dH", "<cmd>CodeDiff history<cr>", desc = "File history (repo)" },
 })
+
+-- Resize the Claude Code panel from any window (keys typed inside it go to Claude)
+Craftzdog.resize_claude = function(delta)
+	local buf = require("claudecode.terminal").get_active_terminal_bufnr()
+	local win = buf and vim.fn.bufwinid(buf) or -1
+	if win == -1 then
+		vim.notify("Claude Code panel is not open", vim.log.levels.INFO)
+		return
+	end
+	vim.api.nvim_win_set_width(win, math.max(20, vim.api.nvim_win_get_width(win) + delta))
+end
+
+-- Claude Code
+map({
+	{ "<leader>ac", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
+	{ "<leader>af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
+	{ "<leader>ar", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude" },
+	{ "<leader>aC", "<cmd>ClaudeCode --continue<cr>", desc = "Continue Claude" },
+	{ "<leader>am", "<cmd>ClaudeCodeSelectModel<cr>", desc = "Select Claude model" },
+	{ "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add current buffer" },
+	{ "<leader>as", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Send to Claude" },
+	{ "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept diff" },
+	{ "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
+	{ "<leader>a+", function() Craftzdog.resize_claude(10) end, desc = "Widen Claude panel" },
+	{ "<leader>a-", function() Craftzdog.resize_claude(-10) end, desc = "Narrow Claude panel" },
+})
+
+-- Tests (neotest)
+map({
+	{ "<leader>tt", function() require("neotest").run.run(vim.fn.expand("%")) end, desc = "Run file tests" },
+	{ "<leader>tr", function() require("neotest").run.run() end, desc = "Run nearest test" },
+	{ "<leader>tT", function() require("neotest").run.run(vim.uv.cwd()) end, desc = "Run all tests" },
+	{ "<leader>tl", function() require("neotest").run.run_last() end, desc = "Run last test" },
+	{ "<leader>td", function() require("neotest").run.run({ strategy = "dap" }) end, desc = "Debug nearest test" },
+	{ "<leader>tS", function() require("neotest").run.stop() end, desc = "Stop tests" },
+	{ "<leader>ts", function() require("neotest").summary.toggle() end, desc = "Toggle test summary" },
+	{ "<leader>to", function() require("neotest").output.open({ enter = true, auto_close = true }) end, desc = "Show test output" },
+	{ "<leader>tO", function() require("neotest").output_panel.toggle() end, desc = "Toggle output panel" },
+	{ "<leader>tw", function() require("neotest").watch.toggle(vim.fn.expand("%")) end, desc = "Toggle watch (file)" },
+})
+
+-- Debugger (nvim-dap); <leader>dv/dh/dH stay with CodeDiff
+map({
+	{ "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle breakpoint" },
+	{ "<leader>dB", function() require("dap").set_breakpoint(vim.fn.input("Condition: ")) end, desc = "Conditional breakpoint" },
+	{ "<leader>dc", function() require("dap").continue() end, desc = "Start / continue" },
+	{ "<leader>di", function() require("dap").step_into() end, desc = "Step into" },
+	{ "<leader>do", function() require("dap").step_over() end, desc = "Step over" },
+	{ "<leader>dO", function() require("dap").step_out() end, desc = "Step out" },
+	{ "<leader>dl", function() require("dap").run_last() end, desc = "Run last" },
+	{ "<leader>dr", function() require("dap").repl.toggle() end, desc = "Toggle REPL" },
+	{ "<leader>dt", function() require("dap").terminate() end, desc = "Terminate" },
+	{ "<leader>de", function() require("dap.ui.widgets").hover() end, mode = { "n", "v" }, desc = "Eval under cursor" },
+})
+
+-- PHP (phpactor.nvim), buffer-local
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "php",
+	callback = function(ev)
+		map({
+			{ "<leader>pm", "<cmd>PhpActor context_menu<cr>", buffer = ev.buf, desc = "Phpactor menu" },
+			{ "<leader>pi", "<cmd>PhpActor import_class<cr>", buffer = ev.buf, desc = "Import class" },
+			{ "<leader>pI", "<cmd>PhpActor import_missing_classes<cr>", buffer = ev.buf, desc = "Import missing classes" },
+			{ "<leader>pn", "<cmd>PhpActor new_class<cr>", buffer = ev.buf, desc = "New class" },
+			{ "<leader>pt", "<cmd>PhpActor transform<cr>", buffer = ev.buf, desc = "Transform" },
+			{ "<leader>pg", "<cmd>PhpActor generate_accessor<cr>", buffer = ev.buf, desc = "Generate accessor" },
+		})
+	end,
+})

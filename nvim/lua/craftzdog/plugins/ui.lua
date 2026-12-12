@@ -2,11 +2,38 @@ local icons = Craftzdog.icons
 local lualine_utils = require("craftzdog.utils.lualine")
 local lazygit_utils = require("craftzdog.utils.lazygit")
 
-vim.cmd.colorscheme("256_noir")
--- Keep Ghostty's background transparency
-for _, group in ipairs({ "Normal", "NormalNC", "NormalFloat", "SignColumn", "EndOfBuffer", "LineNr", "FoldColumn" }) do
-	vim.api.nvim_set_hl(0, group, { bg = "NONE" })
+-- Keep Ghostty's background transparency. 256_noir paints most groups (including
+-- syntax like Keyword, String, Comment) with a solid #000000 background, which shows
+-- as black boxes behind code. Clear it everywhere except `reverse` groups (Visual,
+-- StatusLine), which need it to draw selections and the status bar.
+local function clear_black_bg()
+	for name, hl in pairs(vim.api.nvim_get_hl(0, {})) do
+		if hl.bg == 0 and not hl.reverse and not hl.link then
+			hl.bg = nil
+			hl.ctermbg = nil
+			vim.api.nvim_set_hl(0, name, hl)
+		end
+	end
+	for _, group in ipairs({ "Normal", "NormalNC", "NormalFloat", "SignColumn", "EndOfBuffer", "LineNr", "FoldColumn" }) do
+		vim.api.nvim_set_hl(0, group, vim.tbl_extend("force", vim.api.nvim_get_hl(0, { name = group }), { bg = "NONE" }))
+	end
 end
+-- 256_noir sets no ANSI terminal palette, so programs in :terminal (lazygit's diff
+-- view) get a grey "green". Give added/removed lines matching green/red tints.
+local function set_terminal_colors()
+	vim.g.terminal_color_1 = "#e06c75" -- red: removed lines
+	vim.g.terminal_color_9 = "#e06c75"
+	vim.g.terminal_color_2 = "#98c379" -- green: added lines
+	vim.g.terminal_color_10 = "#98c379"
+end
+vim.api.nvim_create_autocmd("ColorScheme", {
+	pattern = "256_noir",
+	callback = function()
+		clear_black_bg()
+		set_terminal_colors()
+	end,
+})
+vim.cmd.colorscheme("256_noir")
 
 require("mini.icons").setup()
 require("mini.icons").mock_nvim_web_devicons()
@@ -42,9 +69,20 @@ require("snacks").setup({
 				edit = lazygit_utils.edit_command(),
 				editAtLine = lazygit_utils.edit_command({ at_line = true }),
 			},
+			-- Selection bg from the 256_noir palette: the theme synced from its Visual is
+			-- #000000 (invisible). #303030 keeps red and grey text readable.
+			gui = {
+				theme = {
+					selectedLineBgColor = { "#303030", "bold" },
+				},
+			},
 		},
 		theme = {
 			activeBorderColor = { fg = "WarningMsg", bold = true },
+		},
+		-- Border around the floating lazygit window itself.
+		win = {
+			border = "rounded",
 		},
 	},
 })

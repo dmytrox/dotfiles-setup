@@ -28,6 +28,8 @@ local ensure_installed = {
 	"markdown",
 	"markdown_inline",
 	"php",
+	"php_only",
+	"phpdoc",
 	"printf",
 	"python",
 	"query",
